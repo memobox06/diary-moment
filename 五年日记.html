@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的五年日记</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        :root {
+            --bg-color: #fdfbf7;
+            --text-color: #333;
+            --card-color: #ffffff;
+            --main-color: #6b4f42;
+            --sub-color: #888;
+            --border-color: #eee;
+            --shadow: 0 1px 4px rgba(0,0,0,0.05);
+        }
+
+        .theme-pink {
+            --bg-color: #f9f2f4;
+            --text-color: #5a3943;
+            --card-color: #fffafc;
+            --main-color: #c88c99;
+            --sub-color: #a87a84;
+            --border-color: #f0e2e6;
+            --shadow: 0 2px 6px rgba(200,140,153,0.1);
+        }
+
+        .theme-white {
+            --bg-color: #ffffff;
+            --text-color: #2c2c2c;
+            --card-color: #f8f8f8;
+            --main-color: #4a4a4a;
+            --sub-color: #777;
+            --border-color: #e5e5e5;
+            --shadow: 0 1px 3px rgba(0,0,0,0.08);
+        }
+
+        .theme-vintage {
+            --bg-color: #f5eee6;
+            --text-color: #4a3f35;
+            --card-color: #faf4eb;
+            --main-color: #8b6f47;
+            --sub-color: #9e8670;
+            --border-color: #e6d7c3;
+            --shadow: 0 2px 5px rgba(139,111,71,0.12);
+        }
+
+        body {
+            background: var(--bg-color);
+            color: var(--text-color);
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .password-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+        }
+
+        .password-box {
+            background: var(--card-color);
+            padding: 30px;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: var(--shadow);
+        }
+
+        .password-box h2 {
+            color: var(--main-color);
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 22px;
+        }
+
+        .password-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 16px;
+            margin-bottom: 20px;
+            background: var(--bg-color);
+            color: var(--text-color);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 28px;
+            color: var(--main-color);
+            margin-bottom: 10px;
+        }
+
+        .desc {
+            color: var(--sub-color);
+            font-size: 14px;
+        }
+
+        .tool-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .tool-btn, .theme-btn, .action-btn {
+            padding: 8px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            font-size: 14px;
+            cursor: pointer;
+            background: var(--card-color);
+            color: var(--text-color);
+        }
+
+        .theme-btn.active {
+            background: var(--main-color);
+            color: white;
+            border-color: var(--main-color);
+        }
+
+        .select-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        select, .action-btn {
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            font-size: 14px;
+            background: var(--card-color);
+            color: var(--text-color);
+        }
+
+        .action-btn {
+            background: var(--main-color);
+            color: white;
+            border: none;
+        }
+
+        .tag-group {
+            display: flex;
+            gap: 8px;
+            margin: 10px 0;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .tag {
+            padding: 6px 10px;
+            border-radius: 20px;
+            background: var(--card-color);
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .tag.active {
+            background: var(--main-color);
+            color: white;
+            border-color: var(--main-color);
+        }
+
+        .diary-area {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 220px;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            resize: none;
+            font-size: 16px;
+            background: var(--card-color);
+            color: var(--text-color);
+        }
+
+        .year-rows {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .year-card {
+            background: var(--card-color);
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .year-card h3 {
+            font-size: 16px;
+            color: var(--main-color);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .year-card p {
+            white-space: pre-wrap;
+            font-size: 15px;
+            color: var(--text-color);
+        }
+
+        .empty {
+            color: var(--sub-color);
+            font-style: italic;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body class="theme-vintage">
+
+    <div class="password-modal" id="passwordModal">
+        <div class="password-box">
+            <h2 id="passwordTitle">设置日记密码</h2>
+            <input type="password" class="password-input" id="passwordInput" placeholder="请输入6-12位数字/字母密码">
+            <button class="action-btn" onclick="handlePassword()" style="width: 100%;">确认</button>
+        </div>
+    </div>
+
+    <header>
+        <h1>五年日记</h1>
+        <p class="desc">同一天，记录每一年的自己，珍藏时光痕迹</p>
+    </header>
+
+    <div class="tool-bar">
+        <button class="theme-btn active" data-theme="vintage">复古牛皮</button>
+        <button class="theme-btn" data-theme="pink">温柔粉棕</button>
+        <button class="theme-btn" data-theme="white">简约纯白</button>
+        <button class="tool-btn" onclick="exportAllDiary()">导出全部PDF</button>
+        <button class="tool-btn" onclick="exportTxt()">导出今日TXT</button>
+        <button class="tool-btn" onclick="resetPassword()">修改密码</button>
+    </div>
+
+    <div class="select-group">
+        <select id="month">
+            <option value="1">1月</option>
+            <option value="2">2月</option>
+            <option value="3">3月</option>
+            <option value="4">4月</option>
+            <option value="5">5月</option>
+            <option value="6">6月</option>
+            <option value="7">7月</option>
+            <option value="8">8月</option>
+            <option value="9">9月</option>
+            <option value="10">10月</option>
+            <option value="11">11月</option>
+            <option value="12">12月</option>
+        </select>
+        <select id="day"></select>
+        <button class="action-btn" onclick="loadDiary()">查看这天</button>
+    </div>
+
+    <div class="tag-group">
+        <span class="tag" data-tag="晴天">☀️ 晴天</span>
+        <span class="tag" data-tag="多云">⛅ 多云</span>
+        <span class="tag" data-tag="雨天">🌧️ 雨天</span>
+        <span class="tag" data-tag="阴天">☁️ 阴天</span>
+        <span class="tag" data-tag="雪天">❄️ 雪天</span>
+    </div>
+
+    <div class="tag-group">
+        <span class="tag" data-mood="开心">😊 开心</span>
+        <span class="tag" data-mood="平静">😐 平静</span>
+        <span class="tag" data-mood="低落">😔 低落</span>
+        <span class="tag" data-mood="忙碌">😩 忙碌</span>
+        <span class="tag" data-mood="幸福">🥰 幸福</span>
+    </div>
+
+    <div class="diary-area">
+        <textarea id="content" placeholder="写下今天的心情、故事，记录专属你的小美好..."></textarea>
+        <button class="action-btn" onclick="saveDiary()">保存今日日记</button>
+    </div>
+
+    <div class="year-rows" id="yearRecords"></div>
+
+    <script>
+        let selectedWeather = '';
+        let selectedMood = '';
+        const { jsPDF } = window.jspdf;
+
+        const daySelect = document.getElementById('day');
+        for (let d = 1; d <= 31; d++) {
+            const opt = document.createElement('option');
+            opt.value = d;
+            opt.textContent = d + '日';
+            daySelect.appendChild(opt);
+        }
+
+        document.querySelectorAll('.tag').forEach(tag => {
+            tag.addEventListener('click', () => {
+                if (tag.dataset.tag) {
+                    document.querySelectorAll('[data-tag]').forEach(t => t.classList.remove('active'));
+                    tag.classList.add('active');
+                    selectedWeather = tag.dataset.tag;
+                }
+                if (tag.dataset.mood) {
+                    document.querySelectorAll('[data-mood]').forEach(t => t.classList.remove('active'));
+                    tag.classList.add('active');
+                    selectedMood = tag.dataset.mood;
+                }
+            });
+        });
+
+        document.querySelectorAll('.theme-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                document.body.className = `theme-${btn.dataset.theme}`;
+                localStorage.setItem('diaryTheme', btn.dataset.theme);
+            });
+        });
+
+        function checkPassword() {
+            const savedPwd = localStorage.getItem('diaryPassword');
+            const modal = document.getElementById('passwordModal');
+            const title = document.getElementById('passwordTitle');
+            const input = document.getElementById('passwordInput');
+            if (!savedPwd) {
+                modal.classList.remove('hidden');
+                title.textContent = '设置日记密码';
+            } else {
+                modal.classList.remove('hidden');
+                title.textContent = '请输入日记密码';
+                input.placeholder = '请输入密码';
+            }
+        }
+
+        function handlePassword() {
+            const input = document.getElementById('passwordInput');
+            const pwd = input.value.trim();
+            const savedPwd = localStorage.getItem('diaryPassword');
+            if (!savedPwd) {
+                if (pwd.length < 6 || pwd.length > 12) {
+                    alert('请设置6-12位密码！');
+                    return;
+                }
+                localStorage.setItem('diaryPassword', pwd);
+                alert('密码设置成功！');
+                document.getElementById('passwordModal').classList.add('hidden');
+                initPage();
+            } else {
+                if (pwd === savedPwd) {
+                    document.getElementById('passwordModal').classList.add('hidden');
+                    initPage();
+                } else {
+                    alert('密码错误');
+                    input.value = '';
+                }
+            }
+        }
+
+        function resetPassword() {
+            const oldPwd = prompt('请输入原密码：');
+            if (oldPwd !== localStorage.getItem('diaryPassword')) {
+                alert('原密码错误！');
+                return;
+            }
+            const newPwd = prompt('请输入新密码（6-12位）：');
+            if (newPwd.length < 6 || newPwd.length > 12) {
+                alert('密码长度不符合要求！');
+                return;
+            }
+            localStorage.setItem('diaryPassword', newPwd);
+            alert('密码修改成功！');
+        }
+
+        function initPage() {
+            const savedTheme = localStorage.getItem('diaryTheme') || 'vintage';
+            document.body.className = `theme-${savedTheme}`;
+            document.querySelectorAll('.theme-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.theme === savedTheme);
+            });
+            const now = new Date();
+            document.getElementById('month').value = now.getMonth() + 1;
+            document.getElementById('day').value = now.getDate();
+            loadDiary();
+        }
+
+        function saveDiary() {
+            const m = document.getElementById('month').value;
+            const d = document.getElementById('day').value;
+            const content = document.getElementById('content').value.trim();
+            if (!content) {
+                alert('请输入日记内容哦！');
+                return;
+            }
+            if (!selectedWeather || !selectedMood) {
+                alert('请选择天气和心情～');
+                return;
+            }
+            const year = new Date().getFullYear();
+            const key = `diary_${m}_${d}`;
+            let data = JSON.parse(localStorage.getItem(key) || '{}');
+            data[year] = {
+                weather: selectedWeather,
+                mood: selectedMood,
+                content: content
+            };
+            localStorage.setItem(key, JSON.stringify(data));
+            alert('保存成功 ✅');
+            document.querySelectorAll('.tag').forEach(t => t.classList.remove('active'));
+            document.getElementById('content').value = '';
+            selectedWeather = '';
+            selectedMood = '';
+            loadDiary();
+        }
+
+        function loadDiary() {
+            const m = document.getElementById('month').value;
+            const d = document.getElementById('day').value;
+            const key = `diary_${m}_${d}`;
+            const data = JSON.parse(localStorage.getItem(key) || '{}');
+            const container = document.getElementById('yearRecords');
+            container.innerHTML = '';
+            const currentYear = new Date().getFullYear();
+            for (let y = currentYear; y >= currentYear - 4; y--) {
+                const card = document.createElement('div');
+                card.className = 'year-card';
+                if (data[y]) {
+                    card.innerHTML = `
+                        <h3>${y}年 ${m}月${d}日 | ${data[y].weather} | ${data[y].mood}</h3>
+                        <p>${data[y].content}</p>
+                    `;
+                } else {
+                    card.innerHTML = `
+                        <h3>${y}年 ${m}月${d}日</h3>
+                        <p class="empty">还没有记录，期待你的文字～</p>
+                    `;
+                }
+                container.appendChild(card);
+            }
+        }
+
+        function exportTxt() {
+            const m = document.getElementById('month').value;
+            const d = document.getElementById('day').value;
+            const key = `diary_${m}_${d}`;
+            const data = JSON.parse(localStorage.getItem(key) || '{}');
+            const currentYear = new Date().getFullYear();
+            if (!data[currentYear]) {
+                alert('今日暂无日记可导出！');
+                return;
+            }
+            const content = `${currentYear}年${m}月${d}日
+天气：${data[currentYear].weather}
+心情：${data[currentYear].mood}
+日记内容：
+${data[currentYear].content}`;
+            const blob = new Blob([content], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `五年日记_${m}月${d}日.txt`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function exportAllDiary() {
+            const pdf = new jsPDF();
+            let yPosition = 20;
+            pdf.setFontSize(16);
+            pdf.text('我的五年日记', 105, yPosition, { align: 'center' });
+            yPosition += 15;
+            pdf.setFontSize(12);
+            for (let m = 1; m <= 12; m++) {
+                for (let d = 1; d <= 31; d++) {
+                    const key = `diary_${m}_${d}`;
+                    const data = JSON.parse(localStorage.getItem(key) || '{}');
+                    const currentYear = new Date().getFullYear();
+                    for (let y = currentYear - 4; y <= currentYear; y++) {
+                        if (data[y]) {
+                            const text = `${y}年${m}月${d}日 | ${data[y].weather} | ${data[y].mood}\n${data[y].content}\n`;
+                            if (yPosition > 270) {
+                                pdf.addPage();
+                                yPosition = 20;
+                            }
+                            pdf.text(text, 10, yPosition);
+                            yPosition += 25;
+                        }
+                    }
+                }
+            }
+            pdf.save('五年日记全记录.pdf');
+            alert('导出成功！');
+        }
+
+        window.onload = checkPassword;
+    </script>
+</body>
+</html>
+
